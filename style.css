@@ -1,23 +1,26 @@
-:root{--bg:#0d0d0d;--surface:#161618;--line:#2a2a2e;--text:#dadde0;--muted:#8d9096;--white:#fff;--red:#d7191f;--gold:#f2b705}
+/* Pages de documents : même univers que l'accueil, texte sur fond sombre et calme pour la lecture. */
+@import url(app/assets/polices.css);
+:root{color-scheme:dark;--bg:#060403;--surface:#140d0b;--line:#ff7a3a33;--text:#dfe3e8;--muted:#a3adb8;--white:#fff;--red:#f0383d;--or:#ffb36b}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-a{color:var(--gold)}
-header{background:linear-gradient(135deg,#ec2e34,#d7191f 55%,#8e0f14);padding:28px 20px}
-header .in,main,footer .in{max-width:760px;margin:0 auto}
-header a.brand{color:#fff;text-decoration:none;font-weight:800;font-size:22px;letter-spacing:.2px}
-header .tag{color:rgba(255,255,255,.85);font-size:14px;margin-top:2px}
-main{padding:28px 20px 56px}
-h1{color:var(--white);font-size:30px;line-height:1.2;margin:.2em 0 .2em}
-h2{color:var(--gold);font-size:19px;line-height:1.3;margin:2em 0 .5em}
-p{margin:.6em 0}ul{padding-left:1.2em;margin:.5em 0}li{margin:.35em 0}li::marker{color:var(--red)}
-.meta{color:var(--muted);font-size:13px}
-.intro{color:#c9ccd0;font-size:17px}
-mark{background:rgba(242,183,5,.18);color:var(--gold);padding:0 .25em;border-radius:4px}
-.cards{display:grid;gap:12px;margin-top:22px}
-.card{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--white);text-decoration:none;font-weight:600}
-.card small{display:block;color:var(--muted);font-weight:400;margin-top:2px}
-.card:hover{border-color:var(--gold)}
-nav.others{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:14px}
-nav.others a{display:inline-block;margin:4px 14px 4px 0}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 "Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-wrap:break-word}
+a{color:var(--or);text-underline-offset:3px}
+header{padding:0 20px;background:#060403 url(assets/bandeau.jpg) 50% 0/auto 100% no-repeat;border-bottom:1px solid var(--line)}
+header .in,main,footer .in{max-width:760px;margin:0 auto}main{max-width:800px}
+header .in{height:190px;display:flex;flex-direction:column;justify-content:center}
+header a.brand{align-self:flex-start;display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:17px;letter-spacing:.12em;text-transform:uppercase}
+header a.brand::before{content:"";width:34px;height:34px;border-radius:8px;background:url(app/assets/icone.png) 0 0/cover}
+header .tag{color:#dfe3e8;font-size:14px;margin-top:8px;max-width:min(210px,42vw);text-shadow:0 1px 8px #000}
+main{padding:30px 20px 56px}
+h1{color:var(--white);font:400 clamp(30px,7vw,44px)/1.18 Anton,Impact,sans-serif;text-transform:uppercase;margin:.1em 0 .25em;text-wrap:balance}
+h2{color:var(--white);font-weight:700;font-size:20px;line-height:1.3;margin:2em 0 .5em;padding-left:13px;border-left:4px solid var(--red)}
+p{margin:.6em 0}ul{padding-left:1.2em;margin:.5em 0}li{margin:.4em 0}li::marker{color:var(--red)}
+.meta{color:var(--muted);font-size:14px}
+.intro{color:#eceff2;font-size:18px}
+mark{background:#ffb36b2e;color:var(--or);padding:0 .25em;border-radius:4px}
+nav.others{margin-top:44px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-size:15px}
+nav.others a{display:inline-block;margin:4px 16px 4px 0;padding:4px 0}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 footer{border-top:1px solid var(--line);padding:22px 20px;color:var(--muted);font-size:13px}
-@media (min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+.card{display:block;padding:16px 18px;border:1px solid #ff7a3a80;border-radius:14px;background:linear-gradient(#d62a22,#a5170f);color:#fff;text-decoration:none;font-weight:700}
+.card small{display:block;color:#ffe1dc;font-weight:500;margin-top:2px}
+.card:hover{border-color:#fff}
