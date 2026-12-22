@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Télécharger CapoQuest — Prépa Caporal SPP</title>
+<meta name="description" content="Télécharge CapoQuest sur l'App Store ou Google Play : plus de 3 500 questions pour préparer le concours de Caporal SPP.">
+<meta property="og:title" content="CapoQuest — Prépa Caporal SPP">
+<meta property="og:description" content="Plus de 3 500 questions corrigées et sourcées. Appli gratuite sur iPhone et Android.">
+<link rel="stylesheet" href="../style.css">
+<style>
+.dl{display:grid;gap:12px;margin-top:22px}
+.btn{display:block;text-align:center;padding:16px 18px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none;color:#fff;background:var(--red)}
+.btn.alt{background:var(--surface);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.1)}
+@media (min-width:640px){.dl{grid-template-columns:1fr 1fr}}
+</style>
+<script>
+(function(){
+  var ios="https://apps.apple.com/fr/app/capoquest-pr%C3%A9pa-caporal-spp/id6836278086";
+  var android="https://play.google.com/store/apps/details?id=com.capoquest.app";
+  var ua=navigator.userAgent||"";
+  var isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  if(/android/i.test(ua)){location.replace(android);}
+  else if(isIOS){location.replace(ios);}
+})();
+</script>
+</head>
+<body>
+<header><div class="in"><a class="brand" href="../index.html">CapoQuest</a><div class="tag">Prépare le concours de Caporal SPP, QCM après QCM.</div></div></header>
+<main>
+<h1>Télécharge CapoQuest</h1>
+<p class="intro">Plus de 3 500 questions corrigées et sourcées pour préparer le concours de Caporal SPP. L'appli est gratuite, viens la tester.</p>
+<div class="dl">
+<a class="btn" href="https://apps.apple.com/fr/app/capoquest-pr%C3%A9pa-caporal-spp/id6836278086">iPhone · App Store</a>
+<a class="btn alt" href="https://play.google.com/store/apps/details?id=com.capoquest.app">Android · Google Play</a>
+</div>
+</main>
+<footer><div class="in">© CapoQuest — application indépendante, non affiliée à la sécurité civile ni aux SDIS.</div></footer>
+</body>
+</html>
