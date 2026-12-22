@@ -1,41 +1,85 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Télécharger CapoQuest — Prépa Caporal SPP</title>
+<title>Télécharger CapoQuest</title>
 <meta name="description" content="Télécharge CapoQuest sur l'App Store ou Google Play : plus de 3 500 questions pour préparer le concours de Caporal SPP.">
-<meta property="og:title" content="CapoQuest — Prépa Caporal SPP">
-<meta property="og:description" content="Plus de 3 500 questions corrigées et sourcées. Appli gratuite sur iPhone et Android.">
-<link rel="stylesheet" href="../style.css">
+<meta property="og:title" content="CapoQuest, ta prépa Caporal SPP">
+<meta property="og:description" content="Plus de 3 500 questions. Appli gratuite sur iPhone et Android, viens la tester.">
+<meta name="theme-color" content="#060403">
+<link rel="icon" href="assets/icone.png">
+<link rel="stylesheet" href="assets/polices.css">
 <style>
-.dl{display:grid;gap:12px;margin-top:22px}
-.btn{display:block;text-align:center;padding:16px 18px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none;color:#fff;background:var(--red)}
-.btn.alt{background:var(--surface);border:1px solid var(--line)}
-.btn:hover{filter:brightness(1.1)}
-@media (min-width:640px){.dl{grid-template-columns:1fr 1fr}}
+/* --d : diamètre d'un cercle de feu. --x / --y : position de son centre. --c : taille de Capo. */
+:root{color-scheme:dark;--d:min(31vw,54svh);--x:22%;--y:59%;--c:min(43vw,68svh);--cy:62%}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#060403;color:#fff;font:500 17px/1.4 "Inter Tight",system-ui,sans-serif;overflow:hidden}
+#scene{position:relative;height:100svh;min-height:480px;overflow:hidden;isolation:isolate}
+#fond{position:absolute;inset:-2%;background:url(assets/fond-large.jpg) 50% 60%/cover;transition:transform .5s ease-out}
+#lueur{position:absolute;inset:0;background:radial-gradient(circle at var(--x) var(--y),#ff6a1a55,transparent 34%),radial-gradient(circle at calc(100% - var(--x)) var(--y),#ff6a1a55,transparent 34%),linear-gradient(#060403d9,#06040300 34%)}
+canvas{position:absolute;pointer-events:none}
+#feu{inset:0;width:100%;height:100%;mix-blend-mode:screen}
+header{position:absolute;inset:clamp(18px,3.6svh,44px) 16px auto;text-align:center;text-shadow:0 2px 20px #000;z-index:4;pointer-events:none}
+.marque{display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.12em}
+.marque img{width:34px;height:34px;border-radius:8px}
+h1{font:400 clamp(38px,min(5.2vw,8.6svh),84px)/1.12 Anton,Impact,sans-serif;text-transform:uppercase;margin:.16em 0 .1em}
+h1 em{font-style:normal;color:#f0383d}
+header p{text-wrap:balance;font-size:clamp(15px,1.4vw,21px);color:#e3e6ea}
+.store{position:absolute;left:var(--x);top:var(--y);width:var(--d);height:var(--d);transform:translate(-50%,-50%);border-radius:50%;display:grid;grid-template-columns:100%;place-items:center;text-decoration:none;outline:0;-webkit-tap-highlight-color:transparent;z-index:1}
+.store.droite{left:calc(100% - var(--x))}
+.store>img{position:absolute;width:151.5%;max-width:none;mix-blend-mode:screen;pointer-events:none}
+.gl .store>img{display:none}
+.actif>img{animation:tour 2.4s linear infinite}
+@keyframes tour{to{transform:rotate(1turn)}}
+.tuile{width:50%;aspect-ratio:1;border-radius:23%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7%;font-weight:600;font-size:calc(var(--d)*.062);transition:transform .35s cubic-bezier(.2,1.4,.4,1),box-shadow .35s;box-shadow:0 0 calc(var(--d)*.1) #ff7a1a66,inset 0 1px 0 #fff8}
+.tuile img{width:53%}
+.gauche .tuile{background:linear-gradient(#fff,#ebedf0);color:#5f6368}
+.gauche .tuile img{width:47%;margin-left:7%}
+.droite .tuile{background:linear-gradient(200deg,#1dbdfc,#1d74f5);color:#fff}
+.actif .tuile{transform:scale(1.1);box-shadow:0 0 calc(var(--d)*.2) #ff8a2acc,inset 0 1px 0 #fff8}
+.store:focus-visible .tuile{outline:4px solid #fff;outline-offset:5px}
+#capo{position:absolute;left:50%;top:var(--cy);width:var(--c);height:var(--c);translate:-50% -50%;transition:transform .7s cubic-bezier(.3,1.3,.5,1);pointer-events:none;z-index:3}
+#capo>*{position:absolute;inset:0;width:100%;height:100%}
+#vol{position:absolute;inset:0;animation:vol 5s ease-in-out infinite}
+#vol>*{position:absolute;inset:0;width:100%;height:100%}
+#vol.video>img{visibility:hidden}
+@keyframes vol{0%,100%{transform:translateY(1.6%)}50%{transform:translateY(-2.6%)}}
+#ombre{position:absolute;left:50%;top:calc(var(--cy) + var(--c)*.43);width:calc(var(--c)*.42);height:calc(var(--c)*.06);translate:-50% 0;background:radial-gradient(closest-side,#000c,transparent);animation:ombre 5s ease-in-out infinite}
+@keyframes ombre{50%{transform:scale(.82);opacity:.65}}
+footer{text-wrap:balance;position:absolute;inset:auto 12px 10px;text-align:center;font-size:13px;color:#c3c7cc;text-shadow:0 1px 6px #000;z-index:4}
+footer a{color:inherit}
+@media(max-aspect-ratio:1/1){
+:root{--d:min(42vw,25svh);--x:26%;--y:43%;--c:min(108vw,50svh);--cy:73.5%}
+#fond{background-image:url(assets/fond-haut.jpg);background-position:50% 100%}
+h1{font-size:clamp(30px,min(12.4vw,6.8svh),92px)}
+h1 em{display:block}
+.tuile{width:54%;font-size:max(12px,calc(var(--d)*.07))}
+}
+@media(max-aspect-ratio:1/1) and (max-height:720px){
+:root{--d:min(40vw,24svh);--y:48%;--c:min(96vw,45svh);--cy:76%}
+header{top:12px}.marque img{width:26px;height:26px}.marque{font-size:15px}
+h1{font-size:min(11vw,6.4svh)}footer{font-size:11px;bottom:6px}
+}
+@media(prefers-reduced-motion:reduce){.actif>img{animation:none}#fond,#capo,.tuile{transition:none}}
 </style>
-<script>
-(function(){
-  var ios="https://apps.apple.com/fr/app/capoquest-pr%C3%A9pa-caporal-spp/id6836278086";
-  var android="https://play.google.com/store/apps/details?id=com.capoquest.app";
-  var ua=navigator.userAgent||"";
-  var isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-  if(/android/i.test(ua)){location.replace(android);}
-  else if(isIOS){location.replace(ios);}
-})();
-</script>
 </head>
 <body>
-<header><div class="in"><a class="brand" href="../index.html">CapoQuest</a><div class="tag">Prépare le concours de Caporal SPP, QCM après QCM.</div></div></header>
-<main>
-<h1>Télécharge CapoQuest</h1>
-<p class="intro">Plus de 3 500 questions corrigées et sourcées pour préparer le concours de Caporal SPP. L'appli est gratuite, viens la tester.</p>
-<div class="dl">
-<a class="btn" href="https://apps.apple.com/fr/app/capoquest-pr%C3%A9pa-caporal-spp/id6836278086">iPhone · App Store</a>
-<a class="btn alt" href="https://play.google.com/store/apps/details?id=com.capoquest.app">Android · Google Play</a>
-</div>
+<main id="scene">
+<div id="fond"></div><div id="lueur"></div>
+<canvas id="feu"></canvas>
+<div id="ombre"></div>
+<header>
+<div class="marque"><img src="assets/icone.png" alt="">CAPOQUEST</div>
+<h1>Ta prépa Caporal <em>commence ici.</em></h1>
+<p>Plus de 3 500 questions. Appli gratuite, viens la tester.</p>
+</header>
+<a class="store gauche" href="https://play.google.com/store/apps/details?id=com.capoquest.app" aria-label="Télécharger CapoQuest sur Google Play (Android)"><img src="assets/cercle.jpg" alt=""><span class="tuile"><img src="assets/googleplay.png" alt="">Google Play</span></a>
+<a class="store droite" href="https://apps.apple.com/fr/app/capoquest-pr%C3%A9pa-caporal-spp/id6836278086" aria-label="Télécharger CapoQuest sur l'App Store (iPhone)"><img src="assets/cercle.jpg" alt=""><span class="tuile"><img src="assets/appstore.png" alt="">App Store</span></a>
+<div id="capo"><div id="vol"><img src="assets/capo.webp" alt="Capo, le dragon pompier de CapoQuest, en vol"><canvas></canvas></div></div>
+<footer>Application indépendante, non affiliée à la sécurité civile ni aux SDIS · <a href="https://capoquest.fr/mentions-legales.html">Mentions légales</a></footer>
 </main>
-<footer><div class="in">© CapoQuest — application indépendante, non affiliée à la sécurité civile ni aux SDIS.</div></footer>
+<script src="assets/scene.js"></script>
 </body>
 </html>
