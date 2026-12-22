@@ -14,14 +14,18 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center;width:min(
 h1{font:400 clamp(40px,min(4.3vw,8.200svh),76px)/1.1 Anton,Impact,sans-serif;text-transform:uppercase;white-space:nowrap;margin:.36em 0 .14em;text-shadow:0 2px 20px #000}
 h1 em{font-style:normal;color:#f0383d}
 .intro{font-size:18px;color:#dfe3e8;text-wrap:balance;text-shadow:0 1px 10px #000}
-nav{display:grid;gap:clamp(7px,1.400svh,12px);margin-top:clamp(14px,3.200svh,28px)}
-nav a{display:flex;align-items:center;gap:16px;padding:clamp(8px,1.600svh,15px) 18px;border-radius:14px;background:#140d0bd9;border:1px solid #ff7a3a4d;text-decoration:none;transition:border-color .2s,background .2s,transform .2s;-webkit-tap-highlight-color:transparent}
-nav a::after{content:"";flex:none;width:9px;height:9px;margin-left:auto;border:solid #93a1b1;border-width:2px 2px 0 0;transform:rotate(45deg);transition:border-color .2s}
-nav svg{width:26px;height:26px;flex:none;fill:none;stroke:#ff5a3c;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-nav b{display:block;font-weight:700;font-size:18px}
-nav small{font-size:14.500px;color:#c8d2dd}
-nav a:active{background:#2a130c}
-@media(hover:hover){nav a:hover{background:#26120ce6;border-color:#ff7a3a;transform:translateX(6px)}nav a:hover::after{border-color:#fff}}
+nav{display:grid;gap:clamp(7px,1.400svh,12px);margin-top:clamp(10px,1.800svh,16px)}
+nav a,.telecharger{display:flex;align-items:center;gap:16px;padding:clamp(8px,1.600svh,15px) 18px;border-radius:14px;background:#140d0bd9;border:1px solid #ff7a3a4d;text-decoration:none;transition:border-color .2s,background .2s,transform .2s;-webkit-tap-highlight-color:transparent}
+nav a::after,.telecharger::after{content:"";flex:none;width:9px;height:9px;margin-left:auto;border:solid #93a1b1;border-width:2px 2px 0 0;transform:rotate(45deg);transition:border-color .2s}
+nav svg,.telecharger svg{width:26px;height:26px;flex:none;fill:none;stroke:#ff5a3c;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav b,.telecharger b{display:block;font-weight:700;font-size:18px}
+nav small,.telecharger small{font-size:14.500px;color:#c8d2dd}
+nav a:active,.telecharger:active{background:#2a130c}
+@media(hover:hover){nav a:hover,.telecharger:hover{background:#26120ce6;border-color:#ff7a3a;transform:translateX(6px)}nav a:hover::after,.telecharger:hover::after{border-color:#fff}}
+.telecharger{margin-top:clamp(12px,2.600svh,24px);background:linear-gradient(#e23124,#b0180f);border-color:#ff8a6a;box-shadow:0 0 26px #ff4a1a55}
+.telecharger svg{stroke:#fff}.telecharger small{color:#ffe6e1}.telecharger::after{border-color:#fff}
+.telecharger:active{background:#a5170f}
+@media(hover:hover){.telecharger:hover{background:linear-gradient(#f2432f,#c41f14);border-color:#fff}}
 a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .contact{margin-top:18px;font-size:15px;color:#c8d2dd}
 .contact a{color:#fff;text-underline-offset:3px}
@@ -39,12 +43,12 @@ main{display:block;width:min(100% - 36px,560px);margin:0 auto;padding:18px 0 14p
 .marque img{width:26px;height:26px}
 h1{font-size:clamp(30px,min(9.200vw,60px),60px);text-align:center;margin:calc(var(--h)*.76 - 44px) 0 4px;text-shadow:0 2px 16px #000,0 0 4px #000}
 .intro{font-size:14.500px;text-align:center}
-nav{gap:8px;margin-top:14px}
-nav a{gap:13px;padding:6px 16px;min-height:52px}
-nav b{font-size:16px}nav small{font-size:13px}
+.telecharger{margin-top:12px}nav{gap:8px;margin-top:10px}
+nav a,.telecharger{gap:13px;padding:6px 16px;min-height:52px}
+nav b,.telecharger b{font-size:16px}nav small,.telecharger small{font-size:13px}
 .contact{text-align:center;font-size:14px;margin-top:14px}
 footer{margin:0 16px;text-align:center;font-size:11px;text-wrap:balance;padding-bottom:max(12px,env(safe-area-inset-bottom))}
 }
 /* Écran plus large que la scène : les bords se fondent dans le noir. */
 @media(min-width:558px) and (max-width:900px),(min-width:558px) and (max-aspect-ratio:1/1){#scene{-webkit-mask:linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000);mask:linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000)}}
-@media(prefers-reduced-motion:reduce){nav a{transition:none}}
+@media(prefers-reduced-motion:reduce){nav a,.telecharger{transition:none}}
